@@ -168,6 +168,7 @@ import { ptBR } from "date-fns/locale";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { uploadFile } from "@/utils/uploadFile";
+import { NoteAttachmentsEditor, NoteAttachmentsView, type NoteAttachment } from "@/components/NoteAttachments";
 import { exportSummaryPdf } from "@/utils/exportSummaryPdf";
 
 /**
@@ -486,11 +487,14 @@ export default function PatientDetailPage() {
   const [editingNotePrivate, setEditingNotePrivate] = useState(false);
   const [editingNoteId, setEditingNoteId] = useState<number | null>(null);
   const [editingNoteText, setEditingNoteText] = useState("");
+  const [newNoteAttachments, setNewNoteAttachments] = useState<NoteAttachment[]>([]);
+  const [editingNoteAttachments, setEditingNoteAttachments] = useState<NoteAttachment[]>([]);
   const createNoteMutation = useCreatePatientNote({
     mutation: {
       onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: getListPatientNotesQueryKey({ patientId: id }) });
         setNewNoteText("");
+        setNewNoteAttachments([]);
         setNewNotePrivate(false);
       },
     },
@@ -3795,6 +3799,7 @@ export default function PatientDetailPage() {
                     placeholder="Registre uma observação sobre este paciente..."
                     rows={3}
                   />
+                  <NoteAttachmentsEditor value={newNoteAttachments} onChange={setNewNoteAttachments} />
                   <div className="flex items-center justify-between gap-3">
                     <label className="flex items-center gap-2 text-sm text-muted-foreground cursor-pointer">
                       <Switch
@@ -3811,7 +3816,7 @@ export default function PatientDetailPage() {
                       disabled={!newNoteText.trim() || createNoteMutation.isPending}
                       onClick={() =>
                         createNoteMutation.mutate({
-                          data: { patientId: id, text: newNoteText.trim(), isPrivate: newNotePrivate },
+                          data: { patientId: id, text: newNoteText.trim(), isPrivate: newNotePrivate, attachments: newNoteAttachments },
                         })
                       }
                     >
@@ -3843,6 +3848,7 @@ export default function PatientDetailPage() {
                             onChange={(e) => setEditingNoteText(e.target.value)}
                             rows={3}
                           />
+                          <NoteAttachmentsEditor value={editingNoteAttachments} onChange={setEditingNoteAttachments} />
                           <div className="flex justify-end gap-2">
                             {note.authorUserId === me?.id && (
                               <label className="mr-auto flex items-center gap-2 text-sm text-muted-foreground cursor-pointer">
@@ -3869,6 +3875,7 @@ export default function PatientDetailPage() {
                                   noteId: note.id,
                                   data: {
                                     text: editingNoteText.trim(),
+                                    attachments: editingNoteAttachments,
                                     ...(note.authorUserId === me?.id ? { isPrivate: editingNotePrivate } : {}),
                                   },
                                 })
@@ -3890,6 +3897,7 @@ export default function PatientDetailPage() {
                               )}
                               {note.text}
                             </div>
+                            <NoteAttachmentsView attachments={note.attachments} />
                             <p className="text-xs text-muted-foreground mt-2">
                               {note.authorName}
                               {" "}({NOTE_AUTHOR_ROLE_LABELS[note.authorRole] ?? note.authorRole}){" "}
@@ -3906,6 +3914,7 @@ export default function PatientDetailPage() {
                               onClick={() => {
                                 setEditingNoteId(note.id);
                                 setEditingNoteText(note.text);
+                                setEditingNoteAttachments(note.attachments ?? []);
                                 setEditingNotePrivate(!!note.isPrivate);
                               }}
                               title="Editar nota"

@@ -1657,6 +1657,7 @@ export interface PatientNote {
   authorRole: PatientNoteAuthorRole;
   authorName: string;
   text: string;
+  attachments?: { path: string; name: string; contentType: string; size: number }[];
   /** Private notes are only visible to their author */
   isPrivate?: boolean;
   createdAt: string;
@@ -1668,12 +1669,14 @@ export interface PatientNoteInput {
   /** @minLength 1 */
   text: string;
   isPrivate?: boolean;
+  attachments?: { path: string; name: string; contentType: string; size: number }[];
 }
 
 export interface PatientNoteUpdate {
   /** @minLength 1 */
   text: string;
   isPrivate?: boolean;
+  attachments?: { path: string; name: string; contentType: string; size: number }[];
 }
 
 export type LeadStatus = typeof LeadStatus[keyof typeof LeadStatus];

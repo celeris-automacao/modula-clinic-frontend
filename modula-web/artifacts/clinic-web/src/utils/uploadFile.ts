@@ -13,17 +13,22 @@ async function upload(file: File, purpose?: "care-package-promotion"): Promise<s
     "image/png",
     "image/webp",
     "application/pdf",
+    "video/mp4",
+    "video/webm",
+    "video/quicktime",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   ]);
-  const maxSizeBytes = 10 * 1024 * 1024;
+  const maxSizeBytes = (file.type.startsWith("video/") ? 50 : 10) * 1024 * 1024;
 
   if (!allowedTypes.has(file.type)) {
-    throw new Error("Formato não suportado. Use JPG, PNG, WEBP ou PDF.");
+    throw new Error("Formato não suportado. Use imagem, PDF, DOCX, XLSX ou vídeo MP4/WEBM/MOV.");
   }
   if (file.size <= 0) {
     throw new Error("O arquivo está vazio. Escolha outro arquivo.");
   }
   if (file.size > maxSizeBytes) {
-    throw new Error("O arquivo é muito grande. O limite é de 10 MB.");
+    throw new Error(`O arquivo é muito grande. O limite é de ${maxSizeBytes / 1024 / 1024} MB.`);
   }
 
   const { uploadUrl, objectPath } = await requestUploadUrl({
