@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" role="img" aria-labelledby="title">
+  <title id="title">Horizonte - equilíbrio para os próximos passos - demonstração</title>
+  <rect width="1440" height="600" fill="#f5f3ff"/>
+  <circle cx="1120" cy="280" r="160" fill="#fde68a"/>
+  <path d="M0 460L360 330L750 480L1130 370L1440 440V600H0Z" fill="#8b5cf6"/>
+  <path d="M0 530L450 440L800 550L1440 465V600H0Z" fill="#6d28d9"/>
+  <text x="90" y="180" fill="#5b21b6" font-family="sans-serif" font-size="76" font-weight="700">HORIZONTE</text>
+  <text x="95" y="242" fill="#6d28d9" font-family="sans-serif" font-size="28">Equilíbrio para os próximos passos.</text>
+  <text x="95" y="294" fill="#6d28d9" font-family="sans-serif" font-size="18">IDENTIDADE FICTÍCIA - HOMOLOGAÇÃO</text>
+</svg>

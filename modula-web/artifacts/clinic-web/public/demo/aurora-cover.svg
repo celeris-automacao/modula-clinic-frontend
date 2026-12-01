@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 600" role="img" aria-labelledby="title">
+  <title id="title">Aurora - cuidado em cada novo começo - demonstração</title>
+  <rect width="1440" height="600" fill="#ecfdf5"/>
+  <circle cx="1120" cy="245" r="175" fill="#fed7aa"/>
+  <path d="M0 460Q350 200 740 440T1440 350V600H0Z" fill="#0f766e"/>
+  <path d="M0 530Q350 330 800 520T1440 430V600H0Z" fill="#115e59"/>
+  <text x="90" y="185" fill="#115e59" font-family="sans-serif" font-size="80" font-weight="700">AURORA</text>
+  <text x="95" y="245" fill="#0f766e" font-family="sans-serif" font-size="28">Cuidado em cada novo começo.</text>
+  <text x="95" y="295" fill="#0f766e" font-family="sans-serif" font-size="18">IDENTIDADE FICTÍCIA - HOMOLOGAÇÃO</text>
+</svg>

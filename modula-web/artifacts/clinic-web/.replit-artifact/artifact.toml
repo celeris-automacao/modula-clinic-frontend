@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "ClinicTare — Web"
+version = "1.0.0"
+id = "artifacts/clinic-web"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25688
+
+[services.development]
+run = "pnpm --filter @workspace/clinic-web run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/clinic-web", "run", "build" ]
+publicDir = "artifacts/clinic-web/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25688"
+BASE_PATH = "/"

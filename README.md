@@ -1,58 +1,76 @@
-# Modula Clinic — Frontend (Web)
+# iclinic_front
 
-Web app do Modula Clinic ("Smart Treatment Journey"): React + Vite, Tailwind,
-shadcn/ui, Recharts e React Query com hooks gerados a partir do contrato
-OpenAPI.
+> **Aplicativo somente MOBILE (Android e iOS). Não é uma versão web.**
+> Execute com `flutter run -d <android|ios|emulador>`. Não use `-d chrome` / `-d web-server`.
+> A versão web da clínica (verde) é o `clinic-web` do repositório `modula-platform`.
 
-## Requisitos
+A new Flutter project.
 
-- Node.js 24+
-- pnpm 10+
-- Backend do Modula Clinic rodando (repositório do backend)
+## Getting Started
 
-## Setup
+This project is a starting point for a Flutter application.
+
+A few resources to get you started if this is your first Flutter project:
+
+- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+
+## API integration 🛠
+The app now includes a lightweight network layer powered by `dio`.
+
+### Providers & models
+- `ClinicalApi` wraps the REST calls.
+- `ClinicalRepository` is an abstract interface; a real HTTP
+  implementation (and a mocked one) live under `lib/src/shared`.
+- Models for `TaskModel`, `RecordModel` and `ClaimModel` were added.
+- Riverpod providers are available in
+  `lib/src/shared/providers/clinical_providers.dart`.
+
+### Environment
+The Supabase project URL and anonymous key are required for authentication.
+Provide them at build time; when either is missing, the app shows a
+configuration message instead of a blank page:
 
 ```bash
-pnpm install
-cp .env.example .env   # ajuste PORT/BASE_PATH se necessário
-PORT=3000 BASE_PATH=/ pnpm --filter @workspace/modula-clinic run dev
+flutter run --dart-define=SUPABASE_URL=https://your-project.supabase.co --dart-define=SUPABASE_ANON_KEY=your-anon-key
 ```
 
-O app espera a API no mesmo domínio, sob `/api`. Em desenvolvimento, faça o
-backend rodar atrás de um proxy no mesmo host, ou adicione um proxy no
-`artifacts/modula-clinic/vite.config.ts`:
+You can also override the API base URL at build time:
 
-```ts
-server: {
-  // ...
-  proxy: { "/api": "http://localhost:5000" },
-}
+```bash
+flutter run --dart-define=BASE_URL=https://your.backend.com/v1
 ```
 
-## Scripts
+Headers such as `x-tenant-id`, `x-user-id` and `x-role` are stored in a
+simple `authProvider` and are applied automatically to every request.
 
-- `pnpm --filter @workspace/modula-clinic run dev` — dev server (requer PORT e BASE_PATH)
-- `pnpm --filter @workspace/modula-clinic run build` — build de produção (dist/public)
-- `pnpm run typecheck` — typecheck de todos os pacotes
-- `pnpm --filter @workspace/api-spec run codegen` — regenera os hooks React Query a partir do OpenAPI
+### Endpoints covered
+The following endpoints from the Postman collection are now reachable:
 
-## Estrutura
+- `POST /records` – create a new weight record
+- `GET /records/me` – fetch current user's records
+- `GET /tasks/today` – list tasks
+- `POST /tasks/{id}/complete` – mark a task completed
+- `GET /dashboard/recent-claims` – doctor dashboard claims
 
-- `artifacts/modula-clinic` — aplicação React (páginas em `src/pages`, tema em `src/index.css`)
-- `lib/api-client-react` — hooks React Query gerados (Orval) a partir do contrato OpenAPI
-- `lib/api-spec` — contrato OpenAPI (fonte da verdade) + codegen
-- `lib/replit-auth-web` — hook React para autenticação via Replit Auth (web)
+The UI has a "Missões de Hoje" screen (accessible via the Arena icon) as
+an example consumer of the tasks API, and the weight registration sheet
+now sends data to the backend.
 
-## Sincronizando o contrato OpenAPI entre os repositórios
+(Feel free to expand the screens or providers as the backend contract evolves.)
 
-O arquivo `lib/api-spec/openapi.yaml` é a fonte da verdade do contrato da API
-e existe nos dois repositórios (backend e frontend). Após a separação:
+## Web deployment
 
-1. Toda mudança de contrato deve ser feita primeiro no backend (openapi.yaml).
-2. Copie o `openapi.yaml` atualizado para o repositório do frontend.
-3. Em cada repositório, rode `pnpm --filter @workspace/api-spec run codegen`
-   para regenerar os schemas Zod (backend) e os hooks React Query (frontend).
-4. Faça commit do spec e do código gerado juntos.
+See [the Flutter Web cache and update policy](docs/WEB_DEPLOY_CACHE_POLICY.md)
+for release steps and required origin/CDN headers. The workspace does not
+define its production hosting provider.
 
-Dica: mantenha a versão do contrato em `info.version` do openapi.yaml e trate
-mudanças incompatíveis como breaking changes coordenadas entre os dois repos.
+## Future professional compensation
+
+The [initial functional specification and conceptual model](docs/PROFESSIONAL_COMPENSATION_SPEC.md)
+is deliberately documentation-only; no compensation calculation or payment
+flow is implemented.
+
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.

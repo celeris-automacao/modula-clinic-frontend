@@ -1,9 +1,107 @@
-node_modules/
-dist/
+# https://dart.dev/guides/libraries/private-files
+# Created by https://www.toptal.com/developers/gitignore/api/flutter,visualstudiocode,androidstudio,intellij+all,macos,windows,linux
+
+#-----------------------------------------------------------------------
+# Flutter/Dart
+#-----------------------------------------------------------------------
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
 build/
-*.tsbuildinfo
-*.log
+coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+#-----------------------------------------------------------------------
+# Android
+#-----------------------------------------------------------------------
+**/android/**/gen/
+**/android/**/generated/
+**/android/app/debug
+**/android/app/profile
+**/android/app/release
+**/android/local.properties
+.gradle/
+captures/
+*.apk
+*.aab
+
+#-----------------------------------------------------------------------
+# iOS/macOS
+#-----------------------------------------------------------------------
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/ephemeral/
+ios/Pods/
+ios/.generated/
+.pnp
+.pnp.js
+**/doc/api/
+**/ios/Flutter/.last_build_id
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.pbxuser
+*.app
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+#-----------------------------------------------------------------------
+# Environment & Secrets
+#-----------------------------------------------------------------------
 .env
 .env.*
-!.env.example
+*.secret
+credentials.json
+
+#-----------------------------------------------------------------------
+# IDEs
+#-----------------------------------------------------------------------
+# VS Code
+.vscode/
+!.vscode/extensions.json
+
+# IntelliJ/Android Studio
+.idea/
+*.iml
+*.iws
+*.ipr
+
+#-----------------------------------------------------------------------
+# Desktop (Windows/Linux/macOS)
+#-----------------------------------------------------------------------
+# Windows
+windows/flutter/ephemeral/
+visual-studio-code/
+
+# Linux
+linux/flutter/ephemeral/
+
+# macOS
+macos/flutter/ephemeral/
 .DS_Store
+
+#-----------------------------------------------------------------------
+# Miscellaneous
+#-----------------------------------------------------------------------
+*.class
+*.log
+*.pyc
+*.swp
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# Antigravity
+.agent

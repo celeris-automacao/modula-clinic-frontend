@@ -1,0 +1,46 @@
+A Doctoralia evoluiu de um simples buscador de médicos para um ecossistema completo de gestão de clínicas e consultórios (o Doctoralia Pro). As funcionalidades dividem-se em quatro grandes pilares: **Marketing e Captação**, **Experiência do Paciente**, **Atendimento Clínico** e **Gestão Operacional**.
+
+Abaixo estão listados todos os recursos mapeados na plataforma:
+
+---
+
+## 1. Marketing Médico e Visibilidade
+
+* **Perfil Completo no Marketplace:** Inclusão de fotos, especialidades, doenças tratadas, convênios atendidos, localizações e preços dos serviços.
+* **Posicionamento (First Class):** Planos para destacar o perfil do médico ou da clínica no topo dos resultados de busca por especialidade na região.
+* **Sistema de Avaliações Online:** Envio automatizado de pedidos de opinião pós-consulta para construir a reputação digital.
+* **Destaque de Opiniões:** Opção de fixar as melhores avaliações dos pacientes no topo do perfil.
+* **Seção "Pergunte ao Especialista":** Fórum público onde médicos respondem dúvidas de pacientes para demonstrar autoridade técnica na especialidade.
+* **Criação de Site Profissional:** Geração de uma página web exclusiva para o médico ou clínica, totalmente integrada à agenda.
+
+---
+
+## 2. Experiência do Paciente e Agendamento
+
+* **Agendamento Online 24h Multicanal:** Botão de marcação de consultas integrado ao perfil da Doctoralia, ao site próprio da clínica, ao Google Maps e redes sociais.
+* **Lembretes e Confirmações Automáticas:** Envio automático de mensagens de confirmação via WhatsApp, SMS, e-mail e aplicativo para reduzir o *no-show*.
+* **Lista de Espera Inteligente:** Identifica cancelamentos de última hora e dispara mensagens automaticamente para os pacientes na fila oferecendo o horário vago.
+* **Check-in Online (Pré-consulta):** Envio de formulário prévio para o paciente preencher dados cadastrais, alergias, sintomas e informações de convênio antes de chegar à clínica.
+* **Chat Privado:** Canal de comunicação direto, seguro e criptografado entre o profissional de saúde e o paciente para troca de arquivos e dúvidas rápidas.
+* **Campanhas de Marketing Segmentadas:** Envio de e-mails ou SMS em massa para bases selecionadas de pacientes para retornos, exames periódicos ou comunicações importantes.
+
+---
+
+## 3. Atendimento Clínico e Prontuário
+
+* **Prontuário Eletrônico (PEP) Customizável:** Histórico clínico digital e centralizado, com possibilidade de adicionar, remover ou salvar modelos de anamnese por especialidade.
+* **Noa Notes (Assistente de IA):** Transcrição e resumo inteligente das consultas para apoiar o preenchimento automático do prontuário por comando de voz.
+* **Telemedicina Nativa:** Plataforma de videoconferência integrada diretamente na tela do prontuário, sem necessidade de ferramentas externas (como Zoom ou Meet).
+* **Receituário e Atestado Digital:** Emissão de receitas, pedidos de exame e atestados com assinatura digital integrada, enviados diretamente por SMS/WhatsApp com QR Code para o paciente.
+* **Banco de Medicamentos:** Base de dados atualizada integrada ao prontuário para facilitar a busca e a prescrição correta de substâncias e posologias.
+* **Anexos Digitais:** Upload e armazenamento seguro de exames de imagem, laudos laboratoriais e fotos do paciente diretamente no histórico clínico.
+
+---
+
+## 4. Gestão Operacional e Administrativa
+
+* **Gestão de Agenda Multiprofissional:** Visualização e controle de agendas de múltiplos médicos e salas de atendimento de forma unificada.
+* **Lista de Tarefas da Recepção:** Painel inteligente que conecta o status da sala de espera, pendências de pagamentos e atividades diárias das secretárias.
+* **Pagamento Online Antecipado:** Permite cobrar o valor da consulta (particular) de forma adiantada diretamente no ato do agendamento online para mitigar prejuízos com faltas.
+* **Controle de Acessos e Permissões:** Configuração de níveis de privacidade onde o administrador decide exatamente o que secretárias, médicos e parceiros podem visualizar.
+* **Relatórios Gerenciais em Tempo Real:** Painéis analíticos com dados sobre volume de agendamentos, canais de conversão que trazem mais pacientes, taxas de absenteísmo e desempenho da clínica.
