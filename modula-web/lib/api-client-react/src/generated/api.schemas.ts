@@ -1358,6 +1358,8 @@ export interface Appointment {
   id: number;
   patientId: number;
   patientName: string;
+  /** Status do paciente: ativo (check-in na semana), inativo ou ex-paciente */
+  patientStatus?: 'active' | 'inactive' | 'former';
   doctorId: number;
   doctorName: string;
   clinicId: number;

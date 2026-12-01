@@ -81,7 +81,10 @@ import {
   UserPlus,
   ChevronDown,
   ChevronUp,
+  ImagePlus,
 } from "lucide-react";
+import { StorageImage, StorageVideo } from "@/components/StorageImage";
+import { uploadFile } from "@/utils/uploadFile";
 
 type QuestionType = FormQuestion["questionType"];
 
@@ -288,6 +291,29 @@ export default function FormsPage() {
   const [formDescription, setFormDescription] = useState("");
   const [formIsMandatory, setFormIsMandatory] = useState(false);
   const [formIsActive, setFormIsActive] = useState(true);
+  const [formMediaUrl, setFormMediaUrl] = useState<string | null>(null);
+  const [formMediaType, setFormMediaType] = useState<"image" | "video" | null>(null);
+  const [mediaUploading, setMediaUploading] = useState(false);
+  const [mediaError, setMediaError] = useState<string | null>(null);
+
+  async function handleMediaPick(file: File | undefined) {
+    if (!file) return;
+    setMediaError(null);
+    const type = file.type.startsWith("video/") ? "video" : file.type.startsWith("image/") ? "image" : null;
+    if (!type) {
+      setMediaError("Escolha uma imagem ou um vídeo.");
+      return;
+    }
+    setMediaUploading(true);
+    try {
+      setFormMediaUrl(await uploadFile(file));
+      setFormMediaType(type);
+    } catch (e) {
+      setMediaError(e instanceof Error ? e.message : "Não foi possível enviar o arquivo.");
+    } finally {
+      setMediaUploading(false);
+    }
+  }
   const [formSaving, setFormSaving] = useState(false);
 
   // ── Inline questions state (inside create/edit modal) ──────────────────────
@@ -334,7 +360,9 @@ export default function FormsPage() {
     setFormDescription("");
     setFormIsMandatory(false);
     setFormIsActive(true);
-    setInlineQuestions([]);
+    setFormMediaUrl(null);
+    setFormMediaType(null);
+    setMediaError(null);
     originalQuestionIdsRef.current = [];
     setFormModalOpen(true);
   }
@@ -346,7 +374,9 @@ export default function FormsPage() {
     setFormDescription(form.description ?? "");
     setFormIsMandatory(form.isMandatory);
     setFormIsActive(form.isActive);
-    setInlineQuestions([]);
+    setFormMediaUrl(form.mediaUrl ?? null);
+    setFormMediaType((form.mediaType as "image" | "video" | null | undefined) ?? null);
+    setMediaError(null);
     originalQuestionIdsRef.current = [];
     setFormModalOpen(true);
 
@@ -420,6 +450,8 @@ export default function FormsPage() {
             description: formDescription.trim() || null,
             isMandatory: formIsMandatory,
             isActive: formIsActive,
+            mediaUrl: formMediaUrl,
+            mediaType: formMediaUrl ? formMediaType : null,
           },
         });
         savedFormId = editingForm.id;
@@ -430,6 +462,8 @@ export default function FormsPage() {
             description: formDescription.trim() || undefined,
             isMandatory: formIsMandatory,
             isActive: formIsActive,
+            mediaUrl: formMediaUrl,
+            mediaType: formMediaUrl ? formMediaType : null,
           },
         });
         savedFormId = created.id;
@@ -662,6 +696,12 @@ export default function FormsPage() {
                       {form.description && (
                         <p className="text-muted-foreground text-sm mt-1">{form.description}</p>
                       )}
+                      {form.mediaUrl && form.mediaType === "image" && (
+                        <StorageImage src={form.mediaUrl} alt="Mídia do formulário" className="mt-2 max-h-40 rounded-md border object-contain" />
+                      )}
+                      {form.mediaUrl && form.mediaType === "video" && (
+                        <StorageVideo src={form.mediaUrl} controls className="mt-2 max-h-40 rounded-md border bg-black" />
+                      )}
                       <div className="flex gap-4 mt-2 text-xs text-muted-foreground">
                         <span>{form.questionCount} pergunta{form.questionCount !== 1 ? "s" : ""}</span>
                         <span>{form.responseCount} resposta{form.responseCount !== 1 ? "s" : ""}</span>
@@ -789,6 +829,37 @@ export default function FormsPage() {
                 className="mt-1"
                 rows={2}
               />
+            </div>
+            <div>
+              <Label>Foto ou vídeo (opcional)</Label>
+              <div className="mt-1 space-y-2">
+                {formMediaUrl && formMediaType === "image" && (
+                  <StorageImage src={formMediaUrl} alt="Mídia do formulário" className="max-h-48 rounded-md border object-contain" />
+                )}
+                {formMediaUrl && formMediaType === "video" && (
+                  <StorageVideo src={formMediaUrl} controls className="max-h-48 rounded-md border bg-black" />
+                )}
+                <div className="flex items-center gap-2">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-1.5 text-sm hover:bg-muted">
+                    <ImagePlus className="h-4 w-4" />
+                    {mediaUploading ? "Enviando..." : formMediaUrl ? "Trocar" : "Adicionar foto ou vídeo"}
+                    <input
+                      type="file"
+                      className="hidden"
+                      accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
+                      disabled={mediaUploading}
+                      data-testid="input-form-media"
+                      onChange={(e) => { void handleMediaPick(e.target.files?.[0]); e.target.value = ""; }}
+                    />
+                  </label>
+                  {formMediaUrl && (
+                    <Button type="button" size="sm" variant="ghost" onClick={() => { setFormMediaUrl(null); setFormMediaType(null); }}>
+                      Remover
+                    </Button>
+                  )}
+                </div>
+                {mediaError && <p className="text-xs text-destructive">{mediaError}</p>}
+              </div>
             </div>
 
             {/* ── Inline questions section ── */}

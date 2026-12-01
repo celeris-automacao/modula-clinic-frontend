@@ -53,6 +53,7 @@ import {
   Upload,
   ExternalLink,
 } from "lucide-react";
+import { PatientStatusBadge } from "@/pages/patients";
 import { uploadFile } from "@/utils/uploadFile";
 import {
   addMonths,
@@ -849,6 +850,7 @@ export default function AgendaPage() {
         <div className="flex-1 min-w-[180px]">
           <p className="font-medium flex items-center gap-1.5">
             {appt.patientName}
+            {appt.patientStatus && <PatientStatusBadge status={appt.patientStatus} />}
             {isConflict && (
               <span
                 className="inline-flex items-center gap-1 text-amber-700 text-xs font-normal"
