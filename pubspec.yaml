@@ -1,0 +1,43 @@
+name: iclinic_front
+description: "iclinic_front - aplicativo MOBILE (Android/iOS). Nao e uma versao web."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # State management
+  flutter_riverpod: ^2.4.0
+
+  # HTTP client
+  dio: ^5.9.0
+
+  # Charts
+  fl_chart: ^1.1.1
+
+  # Fonts
+  google_fonts: ^7.1.0
+  font_awesome_flutter: ^10.12.0
+
+  # Progress indicators
+  percent_indicator: ^4.2.0
+
+  # Supabase
+  supabase_flutter: ^2.12.0
+  flutter_secure_storage: ^10.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title id="title">Aurora - identidade de demonstração</title>
+  <rect width="160" height="160" rx="40" fill="#0f766e"/>
+  <circle cx="80" cy="68" r="32" fill="#fed7aa"/>
+  <path d="M28 105Q80 48 132 105M28 122Q80 80 132 122" fill="none" stroke="#fff7ed" stroke-width="9" stroke-linecap="round"/>
+</svg>

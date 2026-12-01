@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/clinic-mobile/"
+title = "ClinicTare — Paciente"
+version = "1.0.0"
+id = "artifacts/clinic-mobile"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/clinic-mobile/" ]
+localPort = 19383
+
+[services.development]
+run = "pnpm --filter @workspace/clinic-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/clinic-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/clinic-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "19383"
+BASE_PATH = "/clinic-mobile/"
